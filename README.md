@@ -21,6 +21,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [x] Confirm mass assignment during registration: `POST /api/Users` accepted client-supplied `role: admin` (F-004).
 - [x] Verify the new account retained the `admin` role after login.
 - [x] Access the Administration page and observe Registered Users and Customer Feedback panels (26 users, 8 feedback entries); no records modified.
+- [x] Inspect the administrator page's supporting API requests: `GET /rest/user/authentication-details/` and `GET /api/Feedbacks/` (observed as admin; no records changed).
 - [ ] Continue property-level authorization testing.
 - [ ] Complete final report and retest recommendations.
 
