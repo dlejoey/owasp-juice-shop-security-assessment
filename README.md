@@ -37,6 +37,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 | F-003 | Sensitive password property exposure | `GET /rest/user/whoami?fields=password` | Observed in lab; own account only |
 | F-004 | Mass assignment during registration allows administrator role assignment | `POST /api/Users` | Confirmed; admin role verified after login |
 | F-005 | Broken Function Level Authorization — customer can access registered-user details | `GET /rest/user/authentication-details/` | Confirmed in lab; customer role verified |
+| F-006 | SQL injection in product search | `GET /rest/products/search?q=` | Confirmed by SQL syntax disruption and query disclosure; impact not exploited |
 
 ## Repository structure
 - `scope/assessment-scope.md`
