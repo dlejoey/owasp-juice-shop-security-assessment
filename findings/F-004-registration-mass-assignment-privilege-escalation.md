@@ -96,3 +96,15 @@ The application displayed the Administration page and a successful "Admin Sectio
 
 This confirms that the mass-assigned administrator role provided access to an administrative section, not merely that the profile displayed the word `admin`. The tester did not open individual user records, delete feedback, or modify administrative data. The raw screenshots are not included because they display account identifiers and email addresses.
 
+
+
+## Administration API impact evidence
+
+Burp HTTP history showed that the Administration page generated two further API requests while the tester was authenticated with the mass-assigned administrator account:
+
+- `GET /rest/user/authentication-details/` returned `200 OK` with a JSON list of registered-user records and account-related properties. The captured response visibly included fields such as user ID, username, email, a masked password field, role, deluxe token, last-login IP, profile-image path, TOTP-secret field, active status and timestamps. Sensitive values are not reproduced in this report.
+- `GET /api/Feedbacks/` returned `200 OK` with JSON used by the Customer Feedback panel.
+
+This extends the impact evidence: the privilege-escalated account could access the Administration page and the API data used to populate its Registered Users and Customer Feedback panels. Because the requests were made as an administrator, their successful responses are recorded as impact evidence for F-004, not as separate authorisation failures. No individual user records or feedback entries were modified or opened for further inspection.
+
+The raw screenshot is excluded because it contains an active session token and account information.
