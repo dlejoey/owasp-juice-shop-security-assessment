@@ -108,3 +108,8 @@ Burp HTTP history showed that the Administration page generated two further API 
 This extends the impact evidence: the privilege-escalated account could access the Administration page and the API data used to populate its Registered Users and Customer Feedback panels. Because the requests were made as an administrator, their successful responses are recorded as impact evidence for F-004, not as separate authorisation failures. No individual user records or feedback entries were modified or opened for further inspection.
 
 The raw screenshot is excluded because it contains an active session token and account information.
+
+
+## Customer feedback response inspection
+
+The tester selected `GET /api/Feedbacks/` in Burp HTTP history. The endpoint returned HTTP `200 OK` and JSON feedback records associated with multiple users. Observed record properties included `UserId`, `id`, `comment`, `rating`, `createdAt`, and `updatedAt`. This supports the impact observation that the newly elevated administrator can view the customer-feedback data used by the administration dashboard. Access to this panel while authenticated as an administrator is recorded as expected role functionality, not as a separate vulnerability. No records were changed or deleted, and user-identifying information is omitted from this report.
