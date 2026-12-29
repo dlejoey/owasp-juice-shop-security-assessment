@@ -60,3 +60,18 @@ The server responded with `302 Found` and redirected to `/profile`. After checki
 An authenticated `GET /rest/user/whoami` request returned HTTP `200 OK` and a JSON `user` object containing the observed properties `id`, `email`, `lastLoginIp`, and `profileImage`. The observed values included test-account user ID `26`, `lastLoginIp: 0.0.0.0`, and a default profile-image path. The email value is intentionally omitted from this public record. The `role` property was not present in this response.
 
 A separate negative test submitted `username=joey&role=admin` to `POST /profile`; the response redirected to `/profile` and the profile continued to show role `customer`. No role change was observed through this form. These observations do not establish a BOPLA vulnerability; they provide baseline evidence for further property-level testing.
+
+
+## Role-property retrieval observation
+
+An authenticated request to `GET /rest/user/whoami?fields=role` returned HTTP `200 OK` and JSON containing the current test user's role:
+
+```json
+{
+  "user": {
+    "role": "customer"
+  }
+}
+```
+
+This is a self-profile read: the authenticated user retrieved their own role, which matched the expected customer role. It is recorded as reconnaissance, **not** as a vulnerability. The response alone does not demonstrate unauthorised property access or modification.
