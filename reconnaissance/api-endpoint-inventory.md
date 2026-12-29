@@ -87,3 +87,8 @@ An authenticated request to `GET /rest/user/whoami?fields=password` returned HTT
 The tester inspected the standard registration request to `POST /api/Users`, which included registration fields (email, password, passwordRepeat, securityQuestion and securityAnswer). An additional top-level `role: admin` property was then supplied in a controlled registration request using a disposable lab account. The server returned `201 Created`, a `Location: /api/Users/27` header, and a JSON response identifying the created account as `id: 27`, `role: admin`, and `isActive: true`. This confirms client-controlled role assignment through registration in the local lab. See [F-004](../findings/F-004-registration-mass-assignment-privilege-escalation.md).
 
 Sensitive registration values and session material are not recorded here.
+
+
+## Registration role persistence verification
+
+The tester subsequently logged into the newly created disposable account; the profile page displayed `Role: admin`, and the application displayed the Admin Registration challenge as solved. This confirms the assigned role persisted after authentication. No administrative actions beyond viewing the profile were performed.
