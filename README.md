@@ -26,6 +26,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 |---|---|---|---|
 | F-001 | Broken Object Level Authorization (BOLA) — basket retrieval | `GET /rest/basket/{basketId}` | Observed in lab |
 | F-002 | Broken Object Level Authorization (BOLA) — basket-item modification | `PUT /api/BasketItems/{itemId}` | Verified in lab |
+| F-003 | Sensitive password property exposure | `GET /rest/user/whoami?fields=password` | Observed in lab; own account only |
 
 ## Repository structure
 - `scope/assessment-scope.md`
