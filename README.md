@@ -24,6 +24,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [x] Inspect the administrator page's supporting API requests: `GET /rest/user/authentication-details/` and `GET /api/Feedbacks/` (observed as admin; no records changed).
 - [x] Inspect `GET /api/Feedbacks/` response properties: user reference, feedback ID, comment, rating and timestamps (read-only).
 - [x] Inspect the registered-user response schema from `GET /rest/user/authentication-details/`; password values appeared masked in the captured response.
+- [x] Verify BFLA: a customer-role session received `200 OK` from `GET /rest/user/authentication-details/` (F-005).
 - [ ] Continue property-level authorization testing.
 - [ ] Complete final report and retest recommendations.
 
@@ -34,6 +35,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 | F-002 | Broken Object Level Authorization (BOLA) — basket-item modification | `PUT /api/BasketItems/{itemId}` | Verified in lab |
 | F-003 | Sensitive password property exposure | `GET /rest/user/whoami?fields=password` | Observed in lab; own account only |
 | F-004 | Mass assignment during registration allows administrator role assignment | `POST /api/Users` | Confirmed; admin role verified after login |
+| F-005 | Broken Function Level Authorization — customer can access registered-user details | `GET /rest/user/authentication-details/` | Confirmed in lab; customer role verified |
 
 ## Repository structure
 - `scope/assessment-scope.md`
