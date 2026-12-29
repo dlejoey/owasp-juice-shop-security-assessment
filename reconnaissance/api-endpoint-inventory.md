@@ -92,3 +92,8 @@ Sensitive registration values and session material are not recorded here.
 ## Registration role persistence verification
 
 The tester subsequently logged into the newly created disposable account; the profile page displayed `Role: admin`, and the application displayed the Admin Registration challenge as solved. This confirms the assigned role persisted after authentication. No administrative actions beyond viewing the profile were performed.
+
+
+## Administration page access observation
+
+After the test account was registered with the extra `role: admin` property and authenticated, the tester navigated to `/#/administration`. The page displayed the Administration view with Registered Users and Customer Feedback panels. Pagination showed 1–10 of 26 registered users and 1–8 of 8 feedback entries. The application displayed a successful Admin Section challenge notification. Individual records were not opened or modified. This is impact verification for F-004; inspect Burp HTTP history next to identify the API requests backing these panels.
