@@ -80,3 +80,10 @@ This is a self-profile read: the authenticated user retrieved their own role, wh
 ## Password-property response observation
 
 An authenticated request to `GET /rest/user/whoami?fields=password` returned HTTP `200 OK` and a JSON `user.password` property containing a password-related hexadecimal-looking value. The value is redacted from this repository. The response was for the authenticated tester's own account (user ID `26`). The algorithm was not identified, and no other user's credential material was retrieved. See [F-003](../findings/F-003-sensitive-password-property-exposure.md).
+
+
+## Registration mass-assignment observation
+
+The tester inspected the standard registration request to `POST /api/Users`, which included registration fields (email, password, passwordRepeat, securityQuestion and securityAnswer). An additional top-level `role: admin` property was then supplied in a controlled registration request using a disposable lab account. The server returned `201 Created`, a `Location: /api/Users/27` header, and a JSON response identifying the created account as `id: 27`, `role: admin`, and `isActive: true`. This confirms client-controlled role assignment through registration in the local lab. See [F-004](../findings/F-004-registration-mass-assignment-privilege-escalation.md).
+
+Sensitive registration values and session material are not recorded here.
