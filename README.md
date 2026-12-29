@@ -16,6 +16,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [x] Identify basket-item quantity update.
 - [x] Verify BOLA in basket-item modification (F-002).
 - [ ] Complete API endpoint inventory.
+- [x] Conduct a negative mass-assignment test on `POST /profile` (`role=admin` did not change the account role).
 - [ ] Assess additional API security controls.
 - [ ] Complete final report and retest recommendations.
 
