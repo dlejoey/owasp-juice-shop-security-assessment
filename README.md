@@ -18,6 +18,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [ ] Complete API endpoint inventory.
 - [x] Conduct a negative mass-assignment test on `POST /profile` (`role=admin` did not change the account role).
 - [x] Inspect authenticated `GET /rest/user/whoami` response properties; `role` was not present in the observed response.
+- [x] Confirm mass assignment during registration: `POST /api/Users` accepted client-supplied `role: admin` (F-004).
 - [ ] Continue property-level authorization testing.
 - [ ] Complete final report and retest recommendations.
 
@@ -27,6 +28,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 | F-001 | Broken Object Level Authorization (BOLA) — basket retrieval | `GET /rest/basket/{basketId}` | Observed in lab |
 | F-002 | Broken Object Level Authorization (BOLA) — basket-item modification | `PUT /api/BasketItems/{itemId}` | Verified in lab |
 | F-003 | Sensitive password property exposure | `GET /rest/user/whoami?fields=password` | Observed in lab; own account only |
+| F-004 | Mass assignment during registration allows administrator role assignment | `POST /api/Users` | Confirmed in lab |
 
 ## Repository structure
 - `scope/assessment-scope.md`
