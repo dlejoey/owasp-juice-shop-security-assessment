@@ -8,15 +8,17 @@
 | GET | `/rest/user/whoami?fields=email` | Current-user information; guest and authenticated responses differed. | Observed |
 | GET | `/rest/user/whoami` | Returned authenticated test account's user ID. | Observed |
 | GET | `/rest/basket/6` | Returned tester's basket and product data. | Observed |
-| GET | `/rest/basket/5` | Returned a different basket with a different owner ID using the same authenticated session. | Observed; see F-001 |
+| GET | `/rest/basket/5` | Returned basket ID 5 and `UserId: 16` when requested with the authenticated test session (user 26). | BOLA read evidence; see F-001 |
 | POST | `/api/BasketItems/` | Browser request to add an item; JSON body included `ProductId`, `BasketId`, `quantity`. | Observed |
-| PUT | `/api/BasketItems/9` | Updated a basket item's quantity; response returned HTTP 200 and quantity 2, later quantity 4 for item 9. | Observed on tester's own basket |
+| PUT | `/api/BasketItems/9` | Updated tester's own basket item; item 9 in basket 6, product 52, quantity observed changing from 2 to 4. | Normal own-basket update observed |
+| PUT | `/api/BasketItems/8` | Updated item 8; response identified product 4, basket 5, quantity 2. Basket 5 was identified as owned by user 16 while tester was authenticated as user 26. | BOLA write evidence; see F-002 |
 | GET | `/rest/products/search?q=` | Product search route observed. | Observed |
 | GET | `/rest/products/24/reviews` | Product review route observed. | Observed |
 | GET | `/api/Quantities/` | Quantity-related route; conditional request returned `304 Not Modified`. | Observed |
 | GET | `/api/Products/{id}` | Product API route; response included public catalogue fields such as ID, name, description and price. | Observed |
 
 ## Basket-item creation observation
+
 A browser-generated request was observed with this body (lab identifiers):
 
 ```json
@@ -29,10 +31,14 @@ A browser-generated request was observed with this body (lab identifiers):
 
 Replaying the same POST after that item already existed returned `500 Internal Server Error` with a database uniqueness-validation error. This was a duplicate-submission result, not a separate confirmed vulnerability.
 
-## Quantity-update observation
-The browser generated a `PUT /api/BasketItems/9` request when the user changed an item's quantity. Its JSON body contained `quantity: 2`; the response returned HTTP `200 OK` and identified basket item `9`, basket `6`, product `52`, and quantity `2`. A later response showed quantity `4` for the same item after another change.
+## Quantity-update observations
 
-A subsequent `GET /rest/basket/6` refreshed the basket view. Do not confuse that GET with the PUT that performs the update.
+The browser generated `PUT /api/BasketItems/9` when the tester changed an item in their own basket. Its JSON body contained `quantity: 2`; the response returned HTTP `200 OK` and identified item `9`, basket `6`, product `52`, quantity `2`. A later response for item `9` showed quantity `4`.
+
+A separate request, `PUT /api/BasketItems/8`, returned HTTP `200 OK` and identified item `8`, basket `5`, product `4`, quantity `2`. A previously captured `GET /rest/basket/5` response identified basket `5` as belonging to user `16`; the authenticated tester was user `26`. This correlated evidence supports F-002, BOLA in basket-item modification.
+
+A subsequent `GET /rest/basket/6` refreshed the tester's basket view. Do not confuse that GET with the PUT that performs an item update.
 
 ## Notes
+
 This is an initial inventory, not a complete API surface map. Add routes only after observing them; do not guess undocumented endpoints. Remove tokens, cookies and personal data from saved evidence.
