@@ -75,3 +75,10 @@ The registration endpoint appears to accept client-supplied properties that shou
 ## Evidence hygiene
 
 Email addresses, passwords, password confirmation values, security-question answers, session cookies and authentication tokens are omitted. Do not commit the raw Burp request or unredacted screenshots.
+
+
+## Post-registration verification
+
+After receiving the `201 Created` response, the tester authenticated with the newly created disposable account and opened its profile page. The profile displayed `Role: admin`. The Juice Shop interface also displayed its successful **Admin Registration** challenge notification. This confirms that the administrator role persisted and was effective after login, rather than appearing only in the registration response.
+
+No further administrative actions were performed.
