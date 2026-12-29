@@ -75,3 +75,8 @@ An authenticated request to `GET /rest/user/whoami?fields=role` returned HTTP `2
 ```
 
 This is a self-profile read: the authenticated user retrieved their own role, which matched the expected customer role. It is recorded as reconnaissance, **not** as a vulnerability. The response alone does not demonstrate unauthorised property access or modification.
+
+
+## Password-property response observation
+
+An authenticated request to `GET /rest/user/whoami?fields=password` returned HTTP `200 OK` and a JSON `user.password` property containing a password-related hexadecimal-looking value. The value is redacted from this repository. The response was for the authenticated tester's own account (user ID `26`). The algorithm was not identified, and no other user's credential material was retrieved. See [F-003](../findings/F-003-sensitive-password-property-exposure.md).
