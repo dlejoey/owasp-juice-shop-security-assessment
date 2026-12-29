@@ -116,3 +116,10 @@ The captured screenshot contains session and account information; do not publish
 ### Customer feedback API response
 
 The tester inspected the response to `GET /api/Feedbacks/` while authenticated as the administrator. The response returned HTTP `200 OK` and contained feedback records associated with multiple users. The visible record properties included `UserId`, `id`, `comment`, `rating`, `createdAt`, and `updatedAt`. This is consistent with the Customer Feedback administration panel. It is recorded as observed administrator functionality and impact context for F-004, not as a separate access-control vulnerability. No feedback records were modified or deleted. User-identifying details are intentionally omitted.
+
+
+### Registered-user response field inspection
+
+The tester inspected the response to `GET /rest/user/authentication-details/` without opening individual user records. The visible JSON schema included properties for user ID, username, email, password, role, deluxe token, last-login IP, profile-image path, TOTP secret, active status, and account timestamps (created, updated, deleted and last-login time). In the captured response, password values were represented by asterisks and the visible deluxe-token, last-login-IP and TOTP-secret values were empty. No individual users' values are reproduced in this inventory.
+
+**Interpretation:** the endpoint exposes a broad registered-user object structure to the authenticated administrator. The screenshot shows masked password values; it does not establish that actual passwords or hashes for other users were returned. Because this request was made by an administrator, the response is recorded as impact/reconnaissance evidence for F-004, not as a separate access-control vulnerability. Further conclusions require evidence of what a lower-privileged account can access, which is outside this administrator-only observation.
