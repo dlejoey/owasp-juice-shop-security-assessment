@@ -113,3 +113,10 @@ The raw screenshot is excluded because it contains an active session token and a
 ## Customer feedback response inspection
 
 The tester selected `GET /api/Feedbacks/` in Burp HTTP history. The endpoint returned HTTP `200 OK` and JSON feedback records associated with multiple users. Observed record properties included `UserId`, `id`, `comment`, `rating`, `createdAt`, and `updatedAt`. This supports the impact observation that the newly elevated administrator can view the customer-feedback data used by the administration dashboard. Access to this panel while authenticated as an administrator is recorded as expected role functionality, not as a separate vulnerability. No records were changed or deleted, and user-identifying information is omitted from this report.
+
+
+### Registered-user response field inspection
+
+The tester inspected the JSON response to `GET /rest/user/authentication-details/` returned while authenticated as the administrator. The visible object schema included user ID, username, email, password, role, deluxe token, last-login IP, profile-image path, TOTP secret, active status and account timestamps. In the screenshot, password values were masked with asterisks; the visible deluxe-token, last-login-IP and TOTP-secret values were empty. No other users' identifying values or credential values are reproduced here.
+
+This confirms that the administrator view receives a broad registered-user data structure. It does **not** establish that the endpoint leaked other users' actual password hashes or TOTP secrets. Since this was an administrator-authorised request, it is impact context for F-004 rather than a separate vulnerability finding.
