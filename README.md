@@ -11,11 +11,10 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [x] Deploy local target and verify availability.
 - [x] Begin web/API reconnaissance.
 - [x] Compare guest and authenticated current-user responses.
-- [x] Observe BOLA behaviour in basket retrieval (F-001).
+- [x] Observe BOLA in basket retrieval (F-001).
 - [x] Observe basket-item creation request structure.
-- [x] Identify basket-item quantity update: `PUT /api/BasketItems/9`.
-- [x] Observe item 9 in basket 6 updated from quantity 2 to 4.
-- [ ] Verify whether the other basket-item ID reportedly modified belongs to a different user.
+- [x] Identify basket-item quantity update.
+- [x] Verify BOLA in basket-item modification (F-002).
 - [ ] Complete API endpoint inventory.
 - [ ] Assess additional API security controls.
 - [ ] Complete final report and retest recommendations.
@@ -23,8 +22,8 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 ## Current findings
 | ID | Finding | Endpoint | Status |
 |---|---|---|---|
-| F-001 | Broken Object Level Authorization (BOLA) — basket retrieval | `GET /rest/basket/{basketId}` | Observed in lab; wider impact not assessed |
-| F-002 | Potential BOLA in basket-item modification | `PUT /api/BasketItems/{itemId}` | Unverified; cross-user ownership not yet established |
+| F-001 | Broken Object Level Authorization (BOLA) — basket retrieval | `GET /rest/basket/{basketId}` | Observed in lab |
+| F-002 | Broken Object Level Authorization (BOLA) — basket-item modification | `PUT /api/BasketItems/{itemId}` | Verified in lab |
 
 ## Repository structure
 - `scope/assessment-scope.md`
