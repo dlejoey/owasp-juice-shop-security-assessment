@@ -53,3 +53,10 @@ username=joey&role=admin
 ```
 
 The server responded with `302 Found` and redirected to `/profile`. After checking the profile, the role remained `customer` and the username remained `joey`. This is a negative test for role modification through this form: no privilege change was observed. The redirect alone does not prove the `role` parameter was processed. This result does not establish that all user or API update routes enforce property-level authorisation.
+
+
+## User-property reconnaissance
+
+An authenticated `GET /rest/user/whoami` request returned HTTP `200 OK` and a JSON `user` object containing the observed properties `id`, `email`, `lastLoginIp`, and `profileImage`. The observed values included test-account user ID `26`, `lastLoginIp: 0.0.0.0`, and a default profile-image path. The email value is intentionally omitted from this public record. The `role` property was not present in this response.
+
+A separate negative test submitted `username=joey&role=admin` to `POST /profile`; the response redirected to `/profile` and the profile continued to show role `customer`. No role change was observed through this form. These observations do not establish a BOPLA vulnerability; they provide baseline evidence for further property-level testing.
