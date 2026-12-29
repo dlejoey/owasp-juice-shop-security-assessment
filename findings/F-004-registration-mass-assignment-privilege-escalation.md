@@ -82,3 +82,17 @@ Email addresses, passwords, password confirmation values, security-question answ
 After receiving the `201 Created` response, the tester authenticated with the newly created disposable account and opened its profile page. The profile displayed `Role: admin`. The Juice Shop interface also displayed its successful **Admin Registration** challenge notification. This confirms that the administrator role persisted and was effective after login, rather than appearing only in the registration response.
 
 No further administrative actions were performed.
+
+
+## Administrative access verification
+
+After authenticating with the newly created account, the tester opened the local application's administration route:
+
+```text
+http://localhost:3000/#/administration
+```
+
+The application displayed the Administration page and a successful "Admin Section" challenge notification. The visible interface contained **Registered Users** and **Customer Feedback** panels. The page indicated 26 registered-user records and 8 feedback records.
+
+This confirms that the mass-assigned administrator role provided access to an administrative section, not merely that the profile displayed the word `admin`. The tester did not open individual user records, delete feedback, or modify administrative data. The raw screenshots are not included because they display account identifiers and email addresses.
+
