@@ -42,3 +42,14 @@ A subsequent `GET /rest/basket/6` refreshed the tester's basket view. Do not con
 ## Notes
 
 This is an initial inventory, not a complete API surface map. Add routes only after observing them; do not guess undocumented endpoints. Remove tokens, cookies and personal data from saved evidence.
+
+
+## Profile-property testing observation
+
+The tester inspected the profile page and observed that username and profile-image settings are editable through separate profile controls. The `POST /profile` form submission normally contained `username=joey`. A controlled test submitted:
+
+```text
+username=joey&role=admin
+```
+
+The server responded with `302 Found` and redirected to `/profile`. After checking the profile, the role remained `customer` and the username remained `joey`. This is a negative test for role modification through this form: no privilege change was observed. The redirect alone does not prove the `role` parameter was processed. This result does not establish that all user or API update routes enforce property-level authorisation.
