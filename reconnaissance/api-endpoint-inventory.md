@@ -128,3 +128,8 @@ The tester inspected the response to `GET /rest/user/authentication-details/` wi
 ## Customer-role access-control test of registered-user endpoint
 
 A request to `GET /rest/user/authentication-details/` made with the ordinary customer-authenticated Repeater session returned HTTP `200 OK` and a JSON list of registered-user records. The role for the same Repeater authentication session was verified immediately afterwards using `GET /rest/user/whoami?fields=role`, which returned `{"user":{"role":"customer"}}`. The registered-user response included user-object fields such as ID, username, email, role, masked password, deluxe-token, last-login-IP, profile-image, TOTP-secret, active-status and timestamps. Specific users' values are not reproduced. This supports F-005, BFLA on the registered-user details endpoint. The captured password values appeared masked; no disclosure of other users' actual hashes is claimed.
+
+
+## Customer-role access to feedback collection
+
+The tester used the ordinary customer-authenticated session to request `GET /api/Feedbacks/`. The endpoint returned HTTP `200 OK` with feedback records associated with multiple user IDs. This is recorded as an observation, **not a BFLA finding**: the Juice Shop server implementation explicitly allows collection-level GET requests for the feedback carousel, while applying an authentication guard to the individual feedback resource route (`/api/Feedbacks/:id`). No feedback records were changed or deleted.
