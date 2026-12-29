@@ -23,6 +23,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [x] Access the Administration page and observe Registered Users and Customer Feedback panels (26 users, 8 feedback entries); no records modified.
 - [x] Inspect the administrator page's supporting API requests: `GET /rest/user/authentication-details/` and `GET /api/Feedbacks/` (observed as admin; no records changed).
 - [x] Inspect `GET /api/Feedbacks/` response properties: user reference, feedback ID, comment, rating and timestamps (read-only).
+- [x] Confirm `GET /api/Feedbacks/` is also readable with a customer session; recorded as intended feedback-carousel access, not a separate finding.
 - [x] Inspect the registered-user response schema from `GET /rest/user/authentication-details/`; password values appeared masked in the captured response.
 - [x] Verify BFLA: a customer-role session received `200 OK` from `GET /rest/user/authentication-details/` (F-005).
 - [ ] Continue property-level authorization testing.
