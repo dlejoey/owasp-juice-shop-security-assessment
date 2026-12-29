@@ -23,6 +23,7 @@ OWASP Juice Shop is an intentionally vulnerable training application. This is no
 - [x] Access the Administration page and observe Registered Users and Customer Feedback panels (26 users, 8 feedback entries); no records modified.
 - [x] Inspect the administrator page's supporting API requests: `GET /rest/user/authentication-details/` and `GET /api/Feedbacks/` (observed as admin; no records changed).
 - [x] Inspect `GET /api/Feedbacks/` response properties: user reference, feedback ID, comment, rating and timestamps (read-only).
+- [x] Inspect the registered-user response schema from `GET /rest/user/authentication-details/`; password values appeared masked in the captured response.
 - [ ] Continue property-level authorization testing.
 - [ ] Complete final report and retest recommendations.
 
