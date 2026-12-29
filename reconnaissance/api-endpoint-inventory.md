@@ -133,3 +133,8 @@ A request to `GET /rest/user/authentication-details/` made with the ordinary cus
 ## Customer-role access to feedback collection
 
 The tester used the ordinary customer-authenticated session to request `GET /api/Feedbacks/`. The endpoint returned HTTP `200 OK` with feedback records associated with multiple user IDs. This is recorded as an observation, **not a BFLA finding**: the Juice Shop server implementation explicitly allows collection-level GET requests for the feedback carousel, while applying an authentication guard to the individual feedback resource route (`/api/Feedbacks/:id`). No feedback records were changed or deleted.
+
+
+## Product search input-handling test
+
+The tester examined `GET /rest/products/search?q=...`. A baseline `q=apple` request returned `200 OK` with matching products. A single quote (`q=%27`) returned `200 OK` and an empty result. A controlled quote-plus-semicolon input (`q=%27%3B`) returned `500 Internal Server Error`, `SQLITE_ERROR`, and a database syntax error near the injected quote; the response also disclosed the SQL statement constructed by the application. This is documented as F-006, SQL injection evidence in the local lab. No data extraction or modification was attempted.
